@@ -5,8 +5,8 @@ def checklow(conn):
         "CHECK_LOW", 1,
         str.lower
     )
-def func_search(zapr):
-    with sqlite3.connect('messages.sqlite') as conn:
+def func_search(zapr, base_name):
+    with sqlite3.connect(base_name) as conn:
         checklow(conn)
         res = {}
         for word in zapr:

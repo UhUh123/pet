@@ -1,5 +1,7 @@
 import search
 
+base_name = 'messages.sqlite'
+
 print("Введите запрос (чтобы отправить запрос нажмите enter на пустом вводе)")
 zapros = []
 while True:
@@ -9,7 +11,7 @@ while True:
     if a.strip() != '':
         zapros.append(a.lower().strip())
 if zapros != []:
-    answer = search.func_search(set(zapros))
+    answer = search.func_search(set(zapros), base_name)
     for word, messes in answer.items():
         print('---------')
         print('Найдено по слову:', word)
