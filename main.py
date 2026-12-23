@@ -1,0 +1,22 @@
+import search
+
+print("Введите запрос (чтобы отправить запрос нажмите enter на пустом вводе)")
+zapros = []
+while True:
+    a = input("Ключевое слово: ")
+    if a == "":
+        break
+    if a.strip() != '':
+        zapros.append(a.lower().strip())
+if zapros != []:
+    answer = search.func_search(set(zapros))
+    for word, messes in answer.items():
+        print('---------')
+        print('Найдено по слову:', word)
+        if not messes:
+            print("Ничего не найдено")
+        else:
+            for row in messes:
+                print(row)
+else:
+    print('Ведите корректное ключевое слово')
