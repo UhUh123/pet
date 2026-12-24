@@ -22,5 +22,14 @@ def vectorize(text, uniq_vocabulary):
 def cosine_similarity(a, b):
     vec_a = np.array(a)
     vec_b = np.array(b)
-    cos_sim = np.dot(vec_a, vec_b) / (np.linalg.norm(vec_a) + np.linalg.norm(vec_a))
-    return cos_sim
+    norm_a = np.linalg.norm(vec_a)
+    norm_b = np.linalg.norm(vec_b)
+    if norm_a == 0 or norm_b == 0:
+        return 0.0
+    return round(float(np.dot(vec_a, vec_b) / (norm_a * norm_b)), 4)
+
+def rank_documents(query, vectors):
+    rank = []
+    for key, val in vectors.items():
+        rank.append((key, cosine_similarity(val, query)))
+    return sorted(rank, key=lambda x: x[1], reverse=True)

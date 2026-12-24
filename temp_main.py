@@ -6,15 +6,14 @@ documents = [
     "Экзамен по алгоритмам",
     "Сети сети экзамен"
 ]
+zapros = "экзамен по сетям"
 
 uniq_voc = bow.build_vocabulary(documents)
-vectors = []
+query = bow.vectorize(zapros, uniq_voc)
+vectors = {}
 for text in documents:
-    vectors.append(bow.vectorize(text, uniq_voc))
+    vectors[text] = bow.vectorize(text, uniq_voc)
+print(bow.rank_documents(query, vectors))
 
-for i in range(len(vectors) - 1):
-    sim = bow.cosine_similarity(vectors[i], vectors[i+1])
-    print(vectors[i], vectors[i+1], sim)
-
-
+    
 

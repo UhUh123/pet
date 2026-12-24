@@ -33,4 +33,4 @@ class TestCosineSimilarity(unittest.TestCase):
     def testCosine(self):
         a = [1, 1, 0, 0, 1]
         b = [0, 1, 0, 1, 1]
-        self.assertEqual(cosine_similarity(a, b), 0.5773502691896258)
+        self.assertEqual(cosine_similarity(a, b), 0.6666666666666667)
