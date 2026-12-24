@@ -1,4 +1,5 @@
 /__pycache__/
+/.vscode/
 messages.json
 messages.sqlite
 пример базы данных.numbers
