@@ -1,4 +1,5 @@
 import sqlite3
+import bow
 
 def checklow(conn):
     conn.create_function(
@@ -23,3 +24,20 @@ def func_search(zapr, base_name):
             )
             res[word] = fa.fetchall()
     return res
+
+def vectorize_search(zapros, base_name):
+    with sqlite3.connect(base_name) as conn:
+        fa = conn.execute('''SELECT * FROM messages''')
+        res = fa.fetchall()
+
+    #формируем documents
+    documents = []
+    for id in res:
+        documents.append(id[4])
+    #поиск используя векторы
+    uniq_voc = bow.build_vocabulary(documents)
+    query = bow.vectorize(zapros, uniq_voc)
+    vectors = {}
+    for id in range(len(documents)):
+        vectors[id] = (documents[id], bow.vectorize(documents[id], uniq_voc))
+    return(bow.rank_documents(query, vectors))

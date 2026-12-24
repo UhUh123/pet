@@ -26,10 +26,11 @@ def cosine_similarity(a, b):
     norm_b = np.linalg.norm(vec_b)
     if norm_a == 0 or norm_b == 0:
         return 0.0
-    return round(float(np.dot(vec_a, vec_b) / (norm_a * norm_b)), 4)
+    return float(np.dot(vec_a, vec_b) / (norm_a * norm_b))
 
 def rank_documents(query, vectors):
     rank = []
     for key, val in vectors.items():
-        rank.append((key, cosine_similarity(val, query)))
+        if cosine_similarity(val[1], query) != 0.0:
+            rank.append((val[0], round(cosine_similarity(val[1], query), 4)))
     return sorted(rank, key=lambda x: x[1], reverse=True)

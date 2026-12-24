@@ -2,6 +2,7 @@ import search
 
 base_name = 'messages.sqlite'
 
+'''
 print("Введите запрос (чтобы отправить запрос нажмите enter на пустом вводе)")
 zapros = []
 while True:
@@ -22,3 +23,10 @@ if zapros != []:
                 print(row)
 else:
     print('Ведите корректное ключевое слово')
+'''
+zapros = input("Введите запрос: ")
+if zapros != '':
+    print(*search.vectorize_search(zapros, base_name), sep='\n')
+else:
+    print('Запрос пуст')
+
